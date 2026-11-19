@@ -9,10 +9,8 @@ These include:
 * [Cartesian Impedance Control](https://github.com/LucasG2001/cartesian_impedance_control)
 * [Admittance Control](https://github.com/LucasG2001/admittance_control)
 * Joint Impedance Control
-* [Hybrid Force/Impedance Contol](https://github.com/krombier/Bachelor_Thesis_Force_Control)
 * [Hybrid Impedance/Admittance Control](https://github.com/enjoyericbu/hybridcontroller)
 * [Riemannian Motion Policy](https://github.com/MatteoBodmer/riemannian_motion_policy_mb)
-* [Singularity and Oscillation Avoidance](https://github.com/GeniusT31/src)
 
 The goal is to compare their trajectory-tracking performance.
 
@@ -54,9 +52,6 @@ Navigate to the 'controllers.yaml' file located in 'franka_bringup/config/', and
       
       joint_impedance_ik_controller:
         type: pdz_contoller_library/JointImpedanceIkController
-      
-      force_impedance_hybrid_controller:
-        type: pdz_controller_library/ForceImpedanceHybridController
 
       impedance_admittance_hybrid_controller:
         type: pdz_controller_library/ImpedanceAdmittanceHybridController
@@ -90,11 +85,6 @@ Further down, you will need to add these lines:
       robot_type: "fr3"
 
 /**:
-  force_impedance_hybrid_controller:
-    ros_parameters:
-      robot_type: "fr3"
-
-/**:
   impedance_admittance_hybrid_controller:
     ros__parameters:
       robot_type: "fr3"
@@ -113,14 +103,6 @@ Clone the [messages_fr3](https://github.com/acaviezel/messages_fr3) package into
 cd franka_ros2_ws/src
 git clone https://github.com/acaviezel/messages_fr3.git 
 ```
-
-Navigate to the 'CMakeLists.txt' file in the 'messages_fr3' package and add the following line in the 'rosidl_generate_interfaces' section:
-
-```txt
-"srv/SetForce.srv"
-```
-
-It is needed for the Hybrid Force/Impedance control functionality.
 
 ### Step 4: Build the workspace
 
